@@ -6,6 +6,6 @@ public record LabelRequest(
         @NotBlank(message = "Name is required.")
         String name,
 
-        @NotBlank(message = "Color Hex Code is required.")
-        String colorHexCode
+        @NotBlank(message = "Color is required.")
+        String color
 ) { }

@@ -21,7 +21,7 @@ public class Label {
     private String name;
 
     @Column(nullable = false)
-    private String colorHexCode;
+    private String color;
 
     public Long getId() {
         return id;
@@ -35,7 +35,7 @@ public class Label {
         this.name = name;
     }
 
-    public String getColorHexCode  () { return colorHexCode; }
+    public String getColor() { return color; }
 
-    public void setColorHexCode(String colorHexCode) { this.colorHexCode = colorHexCode; }
+    public void setColor(String colorHexCode) { this.color = color; }
 }
