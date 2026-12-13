@@ -1,0 +1,26 @@
+package com.endlist.label;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class LabelService {
+    private final LabelRepository repository;
+
+    public LabelService(LabelRepository labelRepository) {
+        this.repository = labelRepository;
+    }
+
+    public List<LabelResponse> findAll() {
+        return repository.findAll().stream().map(LabelResponse::from).toList();
+    }
+
+    public LabelResponse create(LabelRequest labelRequest) {
+        Label label = new Label();
+        label.setName(labelRequest.name());
+        label.setColor(labelRequest.color());
+        repository.save(label);
+        return LabelResponse.from(label);
+    }
+}
