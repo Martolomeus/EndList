@@ -37,5 +37,5 @@ public class Label {
 
     public String getColor() { return color; }
 
-    public void setColor(String colorHexCode) { this.color = color; }
+    public void setColor(String color) { this.color = color; }
 }
