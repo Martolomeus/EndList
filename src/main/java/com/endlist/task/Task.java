@@ -28,6 +28,9 @@ public class Task {
     @Column(name = "completed_at")
     private Instant completedAt;
 
+    @Column(name = "label_id")
+    private Long labelId;
+
     public Long getId() {
         return id;
     }
@@ -63,4 +66,8 @@ public class Task {
     public void setCompletedAt(Instant completedAt) {
         this.completedAt = completedAt;
     }
+
+    public Long getLabelId() { return labelId; }
+
+    public void setLabelId(Long labelId) { this.labelId = labelId; }
 }

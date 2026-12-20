@@ -6,6 +6,8 @@ public record TaskRequest(
         @NotBlank(message = "Subject is required")
         String subject,
 
-        String description
+        String description,
+
+        Long labelId
 ) { }
 

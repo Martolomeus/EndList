@@ -60,6 +60,7 @@ public class TaskService {
     private void apply(Task task, TaskRequest request) {
         task.setSubject(request.subject());
         task.setDescription(request.description());
+        task.setLabelId(request.labelId());
     }
 
     private void complete(Task task) {
