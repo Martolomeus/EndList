@@ -11,7 +11,9 @@ public record TaskResponse(
 
         boolean completed,
 
-        Instant completedAt
+        Instant completedAt,
+
+        Long labelId
 ) {
 
     static TaskResponse from(Task task) {
@@ -20,7 +22,8 @@ public record TaskResponse(
                 task.getSubject(),
                 task.getDescription(),
                 task.isCompleted(),
-                task.getCompletedAt()
+                task.getCompletedAt(),
+                task.getLabelId()
         );
     }
 }
