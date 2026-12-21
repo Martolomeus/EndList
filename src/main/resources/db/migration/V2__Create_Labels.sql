@@ -6,4 +6,4 @@ CREATE TABLE label (
 );
 
 ALTER TABLE task
-    ADD COLUMN label_id BIGINT REFERENCES label (id)
+    ADD COLUMN label_id BIGINT REFERENCES label (id) ON DELETE SET NULL
