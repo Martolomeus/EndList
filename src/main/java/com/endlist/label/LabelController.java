@@ -26,8 +26,8 @@ public class LabelController {
         return labelService.create(labelRequest);
     }
 
-    @PutMapping
-    public LabelResponse update(@Valid @RequestBody LabelRequest labelRequest) {
-        return labelService.update(labelRequest);
+    @PutMapping("/{id}")
+    public LabelResponse update(@PathVariable Long id, @Valid @RequestBody LabelRequest labelRequest) {
+        return labelService.update(id, labelRequest);
     }
 }
