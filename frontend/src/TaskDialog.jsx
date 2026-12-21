@@ -2,10 +2,11 @@ import { useEffect, useRef, useState } from 'react'
 
 // Add / edit form in a native <dialog>: it gives us the backdrop, focus
 // handling and closing with Escape for free.
-export default function TaskDialog({ task, onSave, onDelete, onClose }) {
+export default function TaskDialog({ task, labels, onSave, onDelete, onClose }) {
   const dialog = useRef(null)
   const [subject, setSubject] = useState(task.subject ?? '')
   const [description, setDescription] = useState(task.description ?? '')
+  const [labelId, setLabelId] = useState(task.labelId ?? null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(null)
   const isNew = task.id == null
@@ -32,7 +33,8 @@ export default function TaskDialog({ task, onSave, onDelete, onClose }) {
 
   function handleSubmit(event) {
     event.preventDefault()
-    run(() => onSave({ subject: subject.trim(), description: description.trim() || null }))
+    // Always send labelId: the backend sets every field on save, so leaving it out would clear the label
+    run(() => onSave({ subject: subject.trim(), description: description.trim() || null, labelId }))
   }
 
   return (
@@ -62,6 +64,27 @@ export default function TaskDialog({ task, onSave, onDelete, onClose }) {
           value={description}
           onChange={(event) => setDescription(event.target.value)}
         />
+
+        {labels.length > 0 && (
+          <div className="chip-row" role="group" aria-label="Label">
+            <button type="button" className="chip" aria-pressed={labelId == null} onClick={() => setLabelId(null)}>
+              No label
+            </button>
+            {labels.map((label) => (
+              <button
+                key={label.id}
+                type="button"
+                className="chip"
+                data-color={label.color}
+                aria-pressed={labelId === label.id}
+                onClick={() => setLabelId(label.id)}
+              >
+                <span className="chip-dot" />
+                {label.name}
+              </button>
+            ))}
+          </div>
+        )}
 
         {error && <p className="dialog-error" role="alert">{error}</p>}
 

@@ -37,6 +37,10 @@ public class LabelService {
         return LabelResponse.from(label);
     }
 
+    public void delete(Long id) {
+        repository.delete(getLabel(id));
+    }
+
     private Label getLabel(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Task not found"));

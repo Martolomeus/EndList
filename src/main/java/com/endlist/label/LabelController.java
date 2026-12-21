@@ -30,4 +30,10 @@ public class LabelController {
     public LabelResponse update(@PathVariable Long id, @Valid @RequestBody LabelRequest labelRequest) {
         return labelService.update(id, labelRequest);
     }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        labelService.delete(id);
+    }
 }
