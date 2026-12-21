@@ -1,5 +1,6 @@
 package com.endlist.label;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +22,12 @@ public class LabelController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public LabelResponse create(@RequestBody LabelRequest labelRequest) {
+    public LabelResponse create(@Valid @RequestBody LabelRequest labelRequest) {
         return labelService.create(labelRequest);
+    }
+
+    @PutMapping
+    public LabelResponse update(@Valid @RequestBody LabelRequest labelRequest) {
+        return labelService.update(labelRequest);
     }
 }
